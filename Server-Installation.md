@@ -28,7 +28,7 @@ Regardless of the database, these steps need to be performed:
 
     ./manage.py makemigrations
     ./manage.py migrate
-    ./manage.py createsupseruser
+    ./manage.py createsuperuser
 
 The `createsuperuser` step creates a user with admin privileges. The password should be strong and kept secret.
 If any of these steps fails then make sure you have a suitable python environment.
