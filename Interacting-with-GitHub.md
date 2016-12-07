@@ -11,6 +11,4 @@ When you create the OAuth application it will give you a `Client ID` and a `Clie
 
 CIVET can work with any number of repositories owned by any user. To do this it is required that the user that handles the recipe (`build_user` in a recipe) is a collaborator on the repository. To add a user as a collaborator on a repository, go to `Settings -> Collaborators` on the repository. Enter the user name in the box and press the `Add collaborator` button. This will send a link to the user that they will have to accept.
 
-### Adding a repository to test
-
-The first step in adding a repository to test is to get it to send events to your server. To do this go to `Settings -> Webhooks -> Add Webhook` on the repository.
+See [[Setting up a GitHub repository to be tested]]
