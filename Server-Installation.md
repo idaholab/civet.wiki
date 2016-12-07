@@ -44,7 +44,7 @@ At this point you should be able to run:
 
     ./manage.py runserver
 
-which starts a local webserver at http://localhost:8000 .
+which starts a local webserver at `http://localhost:8000`.
 Going to this URL in a browser should show a basic CIVET homepage. It will be basically empty since there is no data in the database.
 
 #### Settings
