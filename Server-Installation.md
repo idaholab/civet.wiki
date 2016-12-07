@@ -46,6 +46,14 @@ At this point you should be able to run:
 
 which starts a local webserver at `http://localhost:8000`.
 Going to this URL in a browser should show a basic CIVET homepage. It will be basically empty since there is no data in the database.
+If you want others to see the website you can specify a host name or ip address and a port on the command.
+
+    ./manage.py runserver 127.0.0.1:9999
+Which would start up the server on port 9999. Run `./manage.py runserver --help` for further options.
+
+Additionally, if you have `DEBUG = False` in `civet/settings.py` then you will likely need to run with the `--insecure` option to be able to serve static files correctly.
+
+    ./manage.py runserver --insecure 127.0.0.1:9999
 
 #### Settings
 
