@@ -65,6 +65,9 @@ Which starts a server at `https://localhost:8000`. For a specific address and po
 
     ./manage.py runsslserver --addrport=127.0.0.1:9999
 
+##### Warning 
+Note that Django does **not** recommend using `runserver` or `runsslserver` for a production web server as it not gone through security and performance tests. CIVET has only used this configuration for testing and has not been in a production environment. It is definitely recommended to use a production level web server and database for a dedicated CIVET server. Internally we use [Nginx](http://nginx.org/) for a the web server and [PostgreSQL](https://www.postgresql.org/) for the database.
+
 #### Settings
 
 See `civet/settings.py` for various settings.
