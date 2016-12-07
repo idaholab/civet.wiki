@@ -5,7 +5,7 @@ These are the details on how to get CIVET to interact with GitHub.
 You will need to create a OAuth application on GitHub. This can be done under `<user icon> -> Settings -> OAuth applications`. This should be created by a user that will be trusted by all repositories that CIVET will handle.
 When a user logs into CIVET, they will be asked to trust this application. Every user that will be responsible for recipes ( `build_user` in a recipe ) needs to log into CIVET and trust the application. This allows CIVET to make requests to GitHub on behalf of the user. Other users do not necessarily need to trust this application to see and use CIVET.
 
-When you create the OAuth application it will ask for an `Authorization callback URL`. This should be set to `WEBHOOK_BASE_URL/github/callback` where `WEBHOOK_BASE_URL` is set in `civet/settings.py`. It will give you a `Client ID` and a `Client Secret`. These should be copied into `civet/settings.py` `GITHUB_CLIENT_ID` and `GITHUB_SECRET_ID` respectively. The `Client Secret` should be kept secret and you should be careful not to commit this to the repository if it is publicly accessible. 
+When you create the OAuth application it will ask for an `Authorization callback URL`. This should be set to `WEBHOOK_BASE_URL/github/callback` where `WEBHOOK_BASE_URL` is set in `civet/settings.py`. Note that `WEBHOOK_BASE_URL` needs to be a `https` URL. It will give you a `Client ID` and a `Client Secret`. These should be copied into `civet/settings.py` `GITHUB_CLIENT_ID` and `GITHUB_SECRET_ID` respectively. The `Client Secret` should be kept secret and you should be careful not to commit this to the repository if it is publicly accessible. 
 
 ### Collaboration
 
