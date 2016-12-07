@@ -15,3 +15,7 @@ Recipes live in the `recipes` directory at the top level of the recipe repositor
 #### Scripts
 
 The scripts that are used in the recipes typically live in the `scripts` directory at the top level of the repository but this is not required. All the script names and dependencies in a recipe file are relative to the top of the recipes repository.
+
+#### Jobs
+
+After the `load_recipes` is executed an internal representation of the recipe file is created in the database. When an event from the git server happens (like a pull request event), it checks the database for recipes matching the event. It then turns the recipe into one or more jobs. It can be more than one job if there are multiple `build_configs` specified. This can be used to run the same recipe in different configurations. For example, you might have `build_configs = linux-clang,linux-gcc`. So this recipe would create two jobs, one for `linux-gcc` and another for `linux-clang`. On the client side you would configure each of these configurations to use a different compiler.
