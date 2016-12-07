@@ -2,7 +2,7 @@ CIVET recipes describe what happens when a git event occurs. For example, when a
 
 All recipes are kept in a repository. Whenever changes to the repository occur the `load_recipes` command needs to be run.
 
-    `./manage.py load_recipes`
+    ./manage.py load_recipes
 
 This converts the `*.cfg` files into an internal database representation. The SHA of the recipes repository is recorded so that, in theory, one could go back to a specific SHA of the recipe repository to reproduce a test.
 
