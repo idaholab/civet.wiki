@@ -40,6 +40,8 @@ For a standard server that can interact with github.com, gitlab.com, and bitbuck
 If you are using an internal version of GitHub or GitLab then additional steps would be required and will
 not be covered here.
 
+#### Running the server
+
 At this point you should be able to run:
 
     ./manage.py runserver
@@ -54,6 +56,14 @@ Which would start up the server on port 9999. Run `./manage.py runserver --help`
 Additionally, if you have `DEBUG = False` in `civet/settings.py` then you will likely need to run with the `--insecure` option to be able to serve static files correctly.
 
     ./manage.py runserver --insecure 127.0.0.1:9999
+
+An `https` server can also be started.
+
+    ./manage.py runsslserver
+
+Which starts a server at `https://localhost:8000`. For a specific address and port:
+
+    ./manage.py runsslserver --addrport=127.0.0.1:9999
 
 #### Settings
 
