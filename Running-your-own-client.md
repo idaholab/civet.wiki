@@ -25,6 +25,8 @@ An example command line might be (executed in the `client` directory):
 
 `./client.py --url https://www.moosebuild.org --build-key <Your assigned key> --configs linux-gnu --name <username>_client --insecure`
 
+If your recipes need a certain environment to be run in, for example, a certain set of modules loaded, or `PATH` to be set, it is usually better to set them in the terminal in which the client is run. Every step of a recipe is run in its own process and inherits the environment from the client. So if you need modules loaded, you could do a `module purge` followed by a `module load ...` in every step of your recipe or just set it once in the client terminal before launching the client.
+
 #### INL client
 
 The INL client is in `client/inl_client.py` and is what is used internally at INL. It runs as a daemon and has the ability
