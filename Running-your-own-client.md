@@ -9,7 +9,7 @@ There are two main pieces of information you need to run your own client.
 2. Build key: This is generated for you when you first sign in to Civet and will
 be displayed on the "recipes" page. This should not be shared.
 
-#### Basic client
+### Basic client
 
 The basic client is `client/client.py`. It is intended to run via command line or cron. All
 parameters are put on the command line. You will also need to set and export the `BUILD_ROOT`
@@ -27,7 +27,7 @@ An example command line might be (executed in the `client` directory):
 
 If your recipes need a certain environment to be run in, for example, a certain set of modules loaded, or `PATH` to be set, it is usually better to set them in the terminal in which the client is run. Every step of a recipe is run in its own process and inherits the environment from the client. So if you need modules loaded, you could do a `module purge` followed by a `module load ...` in every step of your recipe or just set it once in the client terminal before launching the client.
 
-#### INL client
+### INL client
 
 The INL client is in `client/inl_client.py` and is what is used internally at INL. It runs as a daemon and has the ability
 to load different modules based on the build config. It can also poll more than one Civet server. 
