@@ -30,15 +30,33 @@ If your recipes need a certain environment to be run in, for example, a certain 
 #### INL client
 
 The INL client is in `client/inl_client.py` and is what is used internally at INL. It runs as a daemon and has the ability
-to load different modules based on the build config. It can also poll more than one Civet
-server. At the top of `client/inl_client.py` is where you configure the servers ( and the associated build keys ) as well
-as what modules are loaded on a particular build config.
+to load different modules based on the build config. It can also poll more than one Civet server. 
 
-`BUILD_ROOT` and `MOOSE_JOBS` environment variables are set automatically but you can still export
-`MAKE_JOBS`, `MAX_MAKE_LOAD`, `TEST_JOBS`, and `MAX_TEST_LOAD`.
+##### Settings
 
-To start the client, an example command might be:
-`./inl_client.py --num-jobs 12 --client 0 --daemon start`
+The `inl_client.py` is configured with the `client/settings.py` file. The default file explains the required variables. Note that this is a python file so you can use regular python expressions to build the variables. The required variables are:
 
-To quit the client, an example command might be:
-`./inl_client.py --num-jobs 12 --client 0 --daemon stop`
+* `SERVERS`: A list of servers to poll. Each entry in the list is a tuple `('<server URL>', '<build_key>', ssl_cert)` where `ssl_cert` can be `False` to indicate that SSL verification is not done. Example:
+   
+    `SERVERS = [ ('https://www.moosebuild.org', '1234', False), ]`
+* `CONFIG_MODULES`: A dictionary of build configs to poll for. The keys are the `build_configs` to listen for, which should correspond to what is specified in your recipes. The dictionary values are lists of modules to load for the configuration. Example:
+    
+    `CONFIG_MODULES = {'linux-gnu': ['moose-dev-gcc'],}`
+* `ENVIRONMENT`: A dictionary of environment variables. These will be inserted into the running client environment. Example:
+
+    `ENVIRONMENT = { "MAKE_JOBS": "16", }`
+* `NUM_CLIENTS`: Number of clients to start.
+
+Note that the `inl_client.py` hard codes the `BUILD_ROOT` to `$HOME/civet/client_root_<client number>`. 
+
+After configuring `client/settings.py` you could start the client with:
+
+`./inl_client.py --client 0 --daemon start`
+
+To quit the client:
+
+`./inl_client.py --client 0 --daemon stop`
+
+##### Controlling the client
+
+Internally we use `client/control.py` to start up the `inl_client.py` on each build machine. The main feature of this is the ability the "gracefully" shutdown a client. This stops the client after it has finished whatever job it is currently running. 
