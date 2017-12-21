@@ -11,9 +11,9 @@ CIVET tries to automatically install the correct webhook on your repository to n
 If we don't have access to do that on your repository then you will need to install a webhook
 manually on your repository. Go to your repository on GitHub and then to `Settings->Webhooks->Add webhook`.
 
-* Payload URL: `WEBHOOK_BASE_URL`/github/webhook/`YOUR_BUILD_KEY`/
+* Payload URL: `ABSOLUTE_BASE_URL`/github/webhook/`YOUR_BUILD_KEY`/
     
-    Where `WEBHOOK_BASE_URL` is defined in `civet/settings.py` and `YOUR_BUILD_KEY` can be found on CIVET after signing in and going to the menu `<username> -> CIVET recipes`
+    Where `ABSOLUTE_BASE_URL` is defined in `civet/settings.py` and `YOUR_BUILD_KEY` can be found on CIVET after signing in and going to the menu `<username> -> CIVET recipes`
 * Content type: application/json
 * Secret: blank
 * Keep SSL verification disabled.
