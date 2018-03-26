@@ -80,8 +80,8 @@ For production there are several settings that should be changed.
 * `DEBUG` should be set to `False`.
 * `ALLOWED_HOSTS` needs to be set to the servers that your server will accept connections for. For example
 
- `ALLOWED_HOSTS = ['localhost', 'moosebuild.org', 'www.moosebuild.org']`
-* `ABSOLUTE_BASE_URL` should be set to the absolute URL for the server. For example `https://www.moosebuild.org`.
+ `ALLOWED_HOSTS = ['localhost', 'civet.inl.gov']`
+* `ABSOLUTE_BASE_URL` should be set to the absolute URL for the server. For example `https://civet.inl.gov`.
 * In the python dictionary for your configuration, `remote_update` should be set to `True`
 * In the python dictionary for your configuration, `install_webhook` should be set to `True`
 
