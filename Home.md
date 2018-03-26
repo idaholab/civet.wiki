@@ -3,7 +3,7 @@ Continuous Integration, Verification, Enhancement, and Testing
 
 Testing system initially created to support the [MOOSE framework](http://www.mooseframework.org) and its applications.
 
-See [moosebuild](https://www.moosebuild.org) for current status.
+See [moosebuild](https://civet.inl.gov) for current status.
 
 This project is supported by [Idaho National Laboratory](https://www.inl.gov/).
 
