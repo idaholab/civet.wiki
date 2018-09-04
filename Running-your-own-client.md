@@ -47,7 +47,7 @@ The `inl_client.py` is configured with the `client/settings.py` file. The defaul
     `ENVIRONMENT = { "MAKE_JOBS": "16", }`
 * `NUM_CLIENTS`: Number of clients to start.
 
-Note that the `inl_client.py` hard codes the `BUILD_ROOT` to `$HOME/civet/client_root_<client number>`. 
+Note that by default the `inl_client.py` sets `BUILD_ROOT` to `$CIVET_HOME/build_<client_number>`. If `CIVET_HOME` is not set, the default is `$HOME/civet`. The client does not create `BUILD_ROOT` so it should already exist before running the client.
 
 After configuring `client/settings.py` you could start the client with:
 
@@ -59,4 +59,4 @@ To quit the client:
 
 ##### Controlling the client
 
-Internally we use `client/control.py` to start up the `inl_client.py` on each build machine. The main feature of this is the ability the "gracefully" shutdown a client. This stops the client after it has finished whatever job it is currently running. 
+Internally we use a script similar to `client/control.sh` to start up the `inl_client.py` on each build machine. The main feature of this is the ability the "gracefully" shutdown a client. This stops the client after it has finished whatever job it is currently running. 
