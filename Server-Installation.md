@@ -38,7 +38,7 @@ not be covered here.
 
 #### Running the server
 
-_Note: If you are attempting to run the server and wish to use OAuth features, it will first be necessary to populate the database with recipes: `./manage.py load_recipesee` see below)_
+_Note: If you are attempting to run the server and wish to use OAuth features, it will first be necessary to populate the database with recipes: `./manage.py load_recipes` see below)_
 
 At this point you should be able to run:
 
