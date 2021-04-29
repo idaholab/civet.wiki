@@ -15,7 +15,7 @@ It is recommended to setup a python virtual environment for CIVET to ensure that
 dependencies are installed. This can be either a `conda` environment, a `virtualenv`, or whatever you prefer.
 Once inside the environment, and in the `civet` directory run:
 
-    pip install -r requirements_test.txt
+    pip install -r requirements.txt
 
 This installs the bare minimum dependencies for CIVET to work.
 
@@ -33,14 +33,12 @@ Regardless of the database, these steps need to be performed:
 The `createsuperuser` step creates a user with admin privileges. The password should be strong and kept secret.
 If any of these steps fails then make sure you have a suitable python environment.
 
-For a standard server that can interact with github.com, gitlab.com, and bitbucket.org:
-
-    ./manage.py loaddata public.json
-
 If you are using an internal version of GitHub or GitLab then additional steps would be required and will
 not be covered here.
 
 #### Running the server
+
+_Note: If you are attempting to run the server and wish to use OAuth features, it will first be necessary to populate the database with recipes: `./manage.py load_recipesee` see below)_
 
 At this point you should be able to run:
 
